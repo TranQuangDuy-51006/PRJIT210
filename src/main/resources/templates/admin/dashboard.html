@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - Bus Ticket Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+
+            min-height: 100vh;
+
+            background:
+                    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.82)),
+                    url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920')
+                    center/cover no-repeat fixed;
+
+            padding: 30px 20px;
+
+        }
+
+        .container{
+
+            max-width: 1400px;
+            margin: auto;
+
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar{
+
+            background: rgba(255,255,255,0.12);
+
+            backdrop-filter: blur(16px);
+
+            border-radius: 22px;
+
+            padding: 18px 28px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+            margin-bottom: 45px;
+
+        }
+
+        .logo{
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 28px;
+            font-weight: bold;
+
+        }
+
+        .navbar-links{
+
+            display: flex;
+            align-items: center;
+            gap: 22px;
+
+        }
+
+        .nav-link{
+
+            text-decoration: none;
+
+            color: #d6ecff;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+
+        }
+
+        .nav-link:hover{
+
+            color: white;
+
+        }
+
+        .logout{
+
+            color: #ffd54f;
+
+        }
+
+        /* ================= HERO ================= */
+
+        .hero{
+
+            text-align: center;
+
+            margin-bottom: 50px;
+
+        }
+
+        .hero h1{
+
+            color: white;
+
+            font-size: 54px;
+
+            margin-bottom: 14px;
+
+        }
+
+        .hero p{
+
+            color: #d6ecff;
+
+            font-size: 18px;
+
+        }
+
+        /* ================= GRID ================= */
+
+        .dashboard-grid{
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+
+            gap: 30px;
+
+        }
+
+        /* ================= CARD ================= */
+
+        .dashboard-card{
+
+            background: rgba(255,255,255,0.12);
+
+            backdrop-filter: blur(18px);
+
+            border-radius: 26px;
+
+            padding: 40px 30px;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+
+            transition: 0.35s;
+
+            text-align: center;
+
+        }
+
+        .dashboard-card:hover{
+
+            transform: translateY(-10px);
+
+            box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+
+        }
+
+        .card-icon{
+
+            width: 110px;
+            height: 110px;
+
+            margin: auto auto 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 48px;
+
+            color: white;
+
+        }
+
+        .blue{
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+        }
+
+        .green{
+            background: linear-gradient(135deg,#00c853,#00e676);
+        }
+
+        .orange{
+            background: linear-gradient(135deg,#ff9800,#ff5722);
+        }
+
+        .purple{
+            background: linear-gradient(135deg,#7c4dff,#651fff);
+        }
+
+        .dashboard-card h3{
+
+            color: white;
+
+            font-size: 28px;
+
+            margin-bottom: 14px;
+
+        }
+
+        .dashboard-card p{
+
+            color: #d6ecff;
+
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+
+            min-height: 90px;
+
+        }
+
+        /* ================= BUTTON ================= */
+
+        .card-btn{
+
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            padding: 14px 26px;
+
+            border-radius: 14px;
+
+            background: linear-gradient(135deg,#00c853,#00e676);
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            box-shadow: 0 10px 20px rgba(0,200,83,0.3);
+
+        }
+
+        .card-btn:hover{
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 15px 28px rgba(0,200,83,0.45);
+
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 768px){
+
+            .navbar{
+
+                flex-direction: column;
+                gap: 15px;
+
+            }
+
+            .hero h1{
+
+                font-size: 40px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar">
+
+        <a href="/admin/dashboard"
+           class="logo">
+
+            <i class="bi bi-speedometer2"></i>
+            Admin Dashboard
+
+        </a>
+
+        <div class="navbar-links">
+
+            <a th:href="@{/admin/buses}"
+               class="nav-link">
+
+                Quản lý xe
+
+            </a>
+
+            <a th:href="@{/logout}"
+               class="nav-link logout">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Đăng xuất
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero">
+
+        <h1>
+            Bus Ticket Pro
+        </h1>
+
+        <p>
+            Hệ thống quản trị & thống kê dành cho quản trị viên
+        </p>
+
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <div class="dashboard-grid">
+
+        <!-- BUS -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon blue">
+
+                <i class="bi bi-bus-front-fill"></i>
+
+            </div>
+
+            <h3>
+                Quản lý xe
+            </h3>
+
+            <p>
+                Thêm mới, chỉnh sửa và cập nhật danh sách xe khách trong hệ thống.
+            </p>
+
+            <a th:href="@{/admin/buses}"
+               class="card-btn">
+
+                <i class="bi bi-arrow-right-circle-fill"></i>
+                Truy cập
+
+            </a>
+
+        </div>
+
+        <!-- REVENUE ROUTE -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon green">
+
+                <i class="bi bi-cash-coin"></i>
+
+            </div>
+
+            <h3>
+                Doanh thu tuyến đường
+            </h3>
+
+            <p>
+                Thống kê doanh thu theo từng tuyến đường bằng GROUP BY và SUM.
+            </p>
+
+            <a th:href="@{/admin/statistics/routes}"
+               class="card-btn">
+
+                <i class="bi bi-bar-chart-fill"></i>
+                Xem thống kê
+
+            </a>
+
+        </div>
+
+        <!-- REVENUE MONTH -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon orange">
+
+                <i class="bi bi-calendar2-week-fill"></i>
+
+            </div>
+
+            <h3>
+                Doanh thu theo tháng
+            </h3>
+
+            <p>
+                Theo dõi doanh thu từng tháng bằng truy vấn JPQL hoặc Native Query.
+            </p>
+
+            <a th:href="@{/admin/statistics/monthly}"
+               class="card-btn">
+
+                <i class="bi bi-graph-up-arrow"></i>
+                Xem báo cáo
+
+            </a>
+
+        </div>
+
+        <!-- TOP TRIPS -->
+
+        <div class="dashboard-card">
+
+            <div class="card-icon purple">
+
+                <i class="bi bi-trophy-fill"></i>
+
+            </div>
+
+            <h3>
+                Top 5 chuyến xe
+            </h3>
+
+            <p>
+                Hiển thị 5 chuyến xe có số lượng đặt vé cao nhất trong hệ thống.
+            </p>
+
+            <a th:href="@{/admin/statistics/top-trips}"
+               class="card-btn">
+
+                <i class="bi bi-star-fill"></i>
+                Xem top chuyến
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

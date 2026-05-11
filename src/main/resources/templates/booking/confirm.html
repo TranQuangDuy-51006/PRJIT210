@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Xác nhận đặt vé - Bus Ticket Pro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+
+            min-height: 100vh;
+
+            padding: 40px 20px;
+
+            background:
+                    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+                    url('https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1920')
+                    center/cover no-repeat fixed;
+
+        }
+
+        .container{
+
+            max-width: 950px;
+
+            margin: auto;
+
+        }
+
+        /* TITLE */
+
+        .page-title{
+
+            text-align: center;
+
+            color: white;
+
+            margin-bottom: 35px;
+
+            animation: fadeIn 0.7s ease;
+
+        }
+
+        .page-title h1{
+
+            font-size: 42px;
+
+            margin-bottom: 10px;
+
+        }
+
+        .page-title p{
+
+            color: #d6ecff;
+
+            font-size: 17px;
+
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* CARD */
+
+        .booking-card{
+
+            background: rgba(255,255,255,0.12);
+
+            backdrop-filter: blur(18px);
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+
+            animation: fadeIn 0.8s ease;
+
+        }
+
+        .card-body{
+
+            padding: 35px;
+
+        }
+
+        /* SECTION */
+
+        .section-title{
+
+            color: white;
+
+            font-size: 24px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+        }
+
+        /* TRIP SUMMARY */
+
+        .trip-summary{
+
+            background: rgba(255,255,255,0.1);
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 30px;
+
+            border-left: 5px solid #00c6ff;
+
+        }
+
+        .summary-grid{
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 20px;
+
+        }
+
+        .summary-item{
+
+            margin-bottom: 14px;
+
+            color: white;
+
+            line-height: 1.7;
+
+        }
+
+        .summary-item strong{
+
+            color: #90caf9;
+
+        }
+
+        /* SEAT */
+
+        .seat-badge{
+
+            display: inline-block;
+
+            padding: 8px 14px;
+
+            border-radius: 10px;
+
+            background: linear-gradient(135deg, #00c853, #00e676);
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            margin-right: 6px;
+
+            margin-top: 5px;
+
+        }
+
+        /* FORM */
+
+        .form-group{
+
+            margin-bottom: 22px;
+
+        }
+
+        .form-label{
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            color: white;
+
+            font-weight: 600;
+
+        }
+
+        .input-box{
+
+            position: relative;
+
+        }
+
+        .input-box i{
+
+            position: absolute;
+
+            left: 16px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #d6ecff;
+
+            font-size: 18px;
+
+        }
+
+        .form-control{
+
+            width: 100%;
+
+            padding: 15px 15px 15px 50px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            background: rgba(255,255,255,0.15);
+
+            color: white;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+
+        }
+
+        .form-control::placeholder{
+
+            color: #d0d0d0;
+
+        }
+
+        .form-control:focus{
+
+            background: rgba(255,255,255,0.25);
+
+            transform: scale(1.02);
+
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+
+        }
+
+        /* TOTAL */
+
+        .total-box{
+
+            margin-top: 30px;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            background: rgba(255,255,255,0.08);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+
+        }
+
+        .total-text{
+
+            color: #d6ecff;
+
+        }
+
+        .price{
+
+            font-size: 34px;
+
+            color: #ffd54f;
+
+            font-weight: bold;
+
+            margin-top: 5px;
+
+        }
+
+        /* BUTTONS */
+
+        .button-group{
+
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+
+        }
+
+        .btn{
+
+            padding: 15px 24px;
+
+            border: none;
+
+            border-radius: 14px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+        .btn-back{
+
+            background: linear-gradient(135deg, #546e7a, #78909c);
+
+        }
+
+        .btn-back:hover{
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 10px 20px rgba(84,110,122,0.35);
+
+        }
+
+        .btn-confirm{
+
+            background: linear-gradient(135deg, #00c853, #00e676);
+
+            box-shadow: 0 10px 20px rgba(0,200,83,0.3);
+
+        }
+
+        .btn-confirm:hover{
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 15px 28px rgba(0,200,83,0.45);
+
+        }
+
+        /* NOTE */
+
+        .note{
+
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border-radius: 16px;
+
+            background: rgba(255,193,7,0.15);
+
+            color: #fff3cd;
+
+            border: 1px solid rgba(255,193,7,0.25);
+
+            line-height: 1.6;
+
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px){
+
+            .card-body{
+
+                padding: 25px;
+
+            }
+
+            .page-title h1{
+
+                font-size: 32px;
+
+            }
+
+            .total-box{
+
+                flex-direction: column;
+                align-items: flex-start;
+
+            }
+
+            .button-group{
+
+                width: 100%;
+
+            }
+
+            .btn{
+
+                width: 100%;
+                text-align: center;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+
+    <div class="page-title">
+
+        <h1>
+            Xác nhận đặt vé
+        </h1>
+
+        <p>
+            Kiểm tra thông tin chuyến đi trước khi thanh toán
+        </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="booking-card">
+
+        <div class="card-body">
+
+            <!-- TRIP INFO -->
+
+            <div class="trip-summary">
+
+                <h2 class="section-title">
+
+                    <i class="bi bi-bus-front-fill"></i>
+                    Thông tin chuyến đi
+
+                </h2>
+
+                <div class="summary-grid">
+
+                    <!-- LEFT -->
+
+                    <div>
+
+                        <div class="summary-item">
+
+                            <strong>Tuyến đường:</strong>
+
+                            <span th:text="${trip.route.fromLocation.name}"></span>
+                            →
+                            <span th:text="${trip.route.toLocation.name}"></span>
+
+                        </div>
+
+                        <div class="summary-item">
+
+                            <strong>Ngày đi:</strong>
+
+                            <span th:text="${trip.departureDate}"></span>
+
+                        </div>
+
+                        <div class="summary-item">
+
+                            <strong>Giờ khởi hành:</strong>
+
+                            <span th:text="${trip.departureTime}"></span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+
+                    <div>
+
+                        <div class="summary-item">
+
+                            <strong>Số xe:</strong>
+
+                            <span th:text="${trip.bus.plateNumber}"></span>
+
+                        </div>
+
+                        <div class="summary-item">
+
+                            <strong>Loại xe:</strong>
+
+                            <span th:text="${trip.bus.busType}"></span>
+
+                        </div>
+
+                        <div class="summary-item">
+
+                            <strong>Ghế đã chọn:</strong>
+
+                            <div>
+
+                                <span th:each="seat : ${selectedSeats}"
+                                      class="seat-badge"
+                                      th:text="${seat.seatNumber}">
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FORM -->
+
+            <form th:action="@{/booking/create}"
+                  th:object="${bookingRequest}"
+                  method="post">
+
+                <!-- HIDDEN -->
+
+                <input type="hidden" th:field="*{tripId}">
+                <input type="hidden" th:field="*{seatIds}">
+
+                <h2 class="section-title">
+
+                    <i class="bi bi-person-vcard-fill"></i>
+                    Thông tin hành khách
+
+                </h2>
+
+                <!-- FULLNAME -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Họ và tên
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="bi bi-person-fill"></i>
+
+                        <input type="text"
+                               th:field="*{fullName}"
+                               class="form-control"
+                               placeholder="Nhập họ và tên..."
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Số điện thoại
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <input type="tel"
+                               th:field="*{phone}"
+                               class="form-control"
+                               placeholder="09xxxxxxxx"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- TOTAL -->
+
+                <div class="total-box">
+
+                    <div>
+
+                        <div class="total-text">
+                            Tổng cộng
+                        </div>
+
+                        <div class="price">
+
+                            <span th:text="${#numbers.formatDecimal(totalAmount, 0, 'COMMA', 0, 'POINT')}"></span>
+                            VNĐ
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <div class="button-group">
+
+                        <button type="button"
+                                class="btn btn-back"
+                                onclick="history.back()">
+
+                            <i class="bi bi-arrow-left-circle-fill"></i>
+                            Quay lại
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-confirm">
+
+                            <i class="bi bi-check-circle-fill"></i>
+                            Xác nhận đặt vé
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- NOTE -->
+
+    <div class="note">
+
+        <strong>Lưu ý:</strong>
+
+        Vui lòng kiểm tra kỹ thông tin trước khi xác nhận.
+        Sau khi đặt vé, ghế sẽ được giữ tạm thời để chờ thanh toán.
+
+    </div>
+
+</div>
+
+</body>
+</html>

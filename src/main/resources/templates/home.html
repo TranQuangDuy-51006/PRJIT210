@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bus Ticket Pro - Đặt vé xe khách trực tuyến</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body{
+
+            overflow-x: hidden;
+
+            background:
+                    linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.82)),
+                    url('https://images.unsplash.com/photo-1509749837427-ac94a2553d0e?w=1920')
+                    center/cover fixed no-repeat;
+
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 18px 8%;
+
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+        }
+
+        .logo{
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .logo i{
+            color: #4fc3f7;
+        }
+
+        .nav-links{
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a{
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            color: #4fc3f7;
+        }
+
+        .logout-btn{
+
+            padding: 10px 18px;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg,#ff9800,#ff5722);
+
+        }
+
+        .logout-btn:hover{
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+
+        .hero{
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 130px 8% 80px;
+
+        }
+
+        .hero-content{
+
+            width: 100%;
+            max-width: 1300px;
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 60px;
+            align-items: center;
+
+        }
+
+        /* LEFT */
+
+        .hero-text h1{
+
+            color: white;
+
+            font-size: 72px;
+            line-height: 1.15;
+
+            margin-bottom: 25px;
+
+            text-shadow: 0 10px 25px rgba(0,0,0,0.35);
+
+        }
+
+        .hero-text h1 span{
+            color: #4fc3f7;
+        }
+
+        .hero-text p{
+
+            color: #d6ecff;
+
+            font-size: 20px;
+            line-height: 1.8;
+
+            margin-bottom: 35px;
+
+            max-width: 700px;
+
+        }
+
+        .hero-buttons{
+
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+
+        }
+
+        .hero-btn{
+
+            padding: 16px 28px;
+
+            border-radius: 16px;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+        }
+
+        .primary-btn{
+
+            background: linear-gradient(135deg,#00c6ff,#0072ff);
+
+            color: white;
+
+            box-shadow: 0 10px 25px rgba(0,114,255,0.35);
+
+        }
+
+        .secondary-btn{
+
+            background: rgba(255,255,255,0.12);
+
+            color: white;
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            backdrop-filter: blur(10px);
+
+        }
+
+        .hero-btn:hover{
+            transform: translateY(-4px);
+        }
+
+        /* SEARCH CARD */
+
+        .search-card{
+
+            background: rgba(255,255,255,0.1);
+
+            backdrop-filter: blur(18px);
+
+            border-radius: 28px;
+
+            padding: 35px;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+
+            animation: fadeIn 0.8s ease;
+
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to{
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .search-card h3{
+
+            color: white;
+
+            margin-bottom: 25px;
+
+            font-size: 30px;
+
+        }
+
+        .form-group{
+            margin-bottom: 22px;
+        }
+
+        .form-label{
+
+            display: block;
+
+            color: white;
+
+            margin-bottom: 10px;
+
+            font-weight: 600;
+
+        }
+
+        .input-box{
+            position: relative;
+        }
+
+        .input-box i{
+
+            position: absolute;
+
+            left: 16px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #cde9ff;
+
+        }
+
+        .form-control{
+
+            width: 100%;
+
+            padding: 15px 15px 15px 50px;
+
+            border: none;
+            border-radius: 14px;
+
+            background: rgba(255,255,255,0.18);
+
+            color: white;
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+
+        }
+
+        .form-control option{
+            color: black;
+        }
+
+        .form-control:focus{
+
+            background: rgba(255,255,255,0.28);
+
+            transform: scale(1.02);
+
+        }
+
+        .search-btn{
+
+            width: 100%;
+
+            border: none;
+
+            border-radius: 16px;
+
+            padding: 16px;
+
+            background: linear-gradient(135deg,#00c853,#00e676);
+
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+        .search-btn:hover{
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 12px 25px rgba(0,200,83,0.35);
+
+        }
+
+        /* FEATURES */
+
+        .features{
+
+            padding: 100px 8%;
+
+            background: rgba(255,255,255,0.03);
+
+            backdrop-filter: blur(6px);
+
+        }
+
+        .section-title{
+
+            text-align: center;
+
+            margin-bottom: 60px;
+
+        }
+
+        .section-title h2{
+
+            font-size: 44px;
+
+            color: white;
+
+            margin-bottom: 15px;
+
+        }
+
+        .section-title p{
+
+            color: #d6ecff;
+
+            font-size: 18px;
+
+        }
+
+        .feature-grid{
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+
+            gap: 30px;
+
+        }
+
+        .feature-card{
+
+            background: rgba(255,255,255,0.1);
+
+            backdrop-filter: blur(14px);
+
+            border-radius: 24px;
+
+            padding: 40px 30px;
+
+            text-align: center;
+
+            transition: 0.35s;
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+
+        }
+
+        .feature-card:hover{
+
+            transform: translateY(-10px);
+
+            box-shadow: 0 18px 35px rgba(0,0,0,0.3);
+
+        }
+
+        .feature-icon{
+
+            width: 90px;
+            height: 90px;
+
+            margin: auto auto 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 40px;
+            color: white;
+
+        }
+
+        .icon-blue{
+            background: linear-gradient(135deg,#42a5f5,#1565c0);
+        }
+
+        .icon-green{
+            background: linear-gradient(135deg,#00c853,#00e676);
+        }
+
+        .icon-orange{
+            background: linear-gradient(135deg,#ff9800,#ff5722);
+        }
+
+        .feature-card h4{
+
+            margin-bottom: 15px;
+
+            font-size: 24px;
+
+            color: white;
+
+        }
+
+        .feature-card p{
+
+            color: #d6ecff;
+
+            line-height: 1.8;
+
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            background: rgba(0,0,0,0.45);
+
+            backdrop-filter: blur(10px);
+
+            color: white;
+
+            padding: 35px 8%;
+
+            text-align: center;
+
+            border-top: 1px solid rgba(255,255,255,0.08);
+
+        }
+
+        footer p{
+            color: #d6ecff;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 992px){
+
+            .hero-content{
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text{
+                text-align: center;
+            }
+
+            .hero-buttons{
+                justify-content: center;
+            }
+
+        }
+
+        @media(max-width: 768px){
+
+            .navbar{
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links{
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-text h1{
+                font-size: 46px;
+            }
+
+            .section-title h2{
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+
+        <i class="bi bi-bus-front-fill"></i>
+        Bus Ticket Pro
+
+    </a>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Trang chủ
+        </a>
+
+        <a href="/trips/search">
+            Tìm chuyến
+        </a>
+
+        <a href="/my-tickets">
+            Vé của tôi
+        </a>
+
+        <a href="/profile">
+
+            <i class="bi bi-person-circle"></i>
+            Hồ sơ
+
+        </a>
+
+        <a href="/logout" class="logout-btn">
+
+            <i class="bi bi-box-arrow-right"></i>
+            Đăng xuất
+
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <!-- LEFT -->
+
+        <div class="hero-text">
+
+            <h1>
+
+                Đặt vé xe khách
+                <span>nhanh chóng</span>
+                và tiện lợi
+
+            </h1>
+
+            <p>
+
+                Hệ thống đặt vé xe trực tuyến hiện đại,
+                hỗ trợ tìm chuyến nhanh, chọn ghế trực tiếp,
+                quản lý vé dễ dàng và thanh toán an toàn.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/trips/search" class="hero-btn primary-btn">
+
+                    <i class="bi bi-search"></i>
+                    Tìm chuyến ngay
+
+                </a>
+
+                <a href="/my-tickets" class="hero-btn secondary-btn">
+
+                    <i class="bi bi-ticket-perforated-fill"></i>
+                    Vé của tôi
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="section-title">
+
+        <h2>
+            Tại sao chọn Bus Ticket Pro?
+        </h2>
+
+        <p>
+            Trải nghiệm đặt vé hiện đại, nhanh chóng và an toàn
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon icon-blue">
+
+                <i class="bi bi-clock-history"></i>
+
+            </div>
+
+            <h4>
+                Đặt vé nhanh
+            </h4>
+
+            <p>
+
+                Chỉ vài thao tác đơn giản để hoàn tất việc đặt vé
+                và chọn ghế trực tiếp.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon icon-green">
+
+                <i class="bi bi-map-fill"></i>
+
+            </div>
+
+            <h4>
+                Nhiều tuyến xe
+            </h4>
+
+            <p>
+
+                Hàng trăm chuyến xe liên tỉnh hoạt động mỗi ngày
+                với nhiều lựa chọn chất lượng.
+
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon icon-orange">
+
+                <i class="bi bi-shield-check"></i>
+
+            </div>
+
+            <h4>
+                Thanh toán an toàn
+            </h4>
+
+            <p>
+
+                Hỗ trợ nhiều hình thức thanh toán
+                bảo mật và tiện lợi cho người dùng.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+
+        © 2026 Bus Ticket Pro - Hệ thống đặt vé xe khách trực tuyến
+
+    </p>
+
+</footer>
+
+</body>
+</html>

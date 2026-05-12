@@ -1,4 +1,4 @@
-package org.bus_ticket_pro.controller.admin;
+package org.bus_ticket_pro.controller;
 
 import org.bus_ticket_pro.service.StatisticsService;
 import org.springframework.stereotype.Controller;

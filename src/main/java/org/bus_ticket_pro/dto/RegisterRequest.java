@@ -34,6 +34,10 @@ public class RegisterRequest {
     )
     private String phone;
 
-    @Email(message = "Email không hợp lệ")
+    @NotBlank(message = "Email không được để trống")
+    @Pattern(
+            regexp = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$",
+            message = "Email không đúng định dạng"
+    )
     private String email;
 }

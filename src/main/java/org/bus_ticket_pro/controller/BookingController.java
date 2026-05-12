@@ -1,13 +1,15 @@
 package org.bus_ticket_pro.controller;
 
+import lombok.RequiredArgsConstructor;
 import org.bus_ticket_pro.dto.BookingRequest;
 import org.bus_ticket_pro.entity.Seat;
 import org.bus_ticket_pro.entity.Ticket;
 import org.bus_ticket_pro.entity.Trip;
+import org.bus_ticket_pro.entity.User.User;
 import org.bus_ticket_pro.repository.SeatRepository;
 import org.bus_ticket_pro.service.BookingService;
 import org.bus_ticket_pro.service.TripService;
-import lombok.RequiredArgsConstructor;
+import org.bus_ticket_pro.service.UserService;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,53 +24,99 @@ import java.util.List;
 public class BookingController {
 
     private final BookingService bookingService;
+
     private final TripService tripService;
+
     private final SeatRepository seatRepository;
 
-    // Trang xác nhận đặt vé (Lấy dữ liệu từ URL ?tripId=...&seatIds=...)
+    private final UserService userService;
+
+    // Trang xác nhận đặt vé
     @GetMapping("/confirm")
     public String confirmBooking(@RequestParam Long tripId,
                                  @RequestParam List<Long> seatIds,
+                                 Authentication authentication,
                                  Model model) {
 
+        // Lấy chuyến xe
         Trip trip = tripService.findById(tripId);
-        List<Seat> selectedSeats = seatRepository.findAllById(seatIds);
 
-        double totalAmount = trip.getPrice() * selectedSeats.size();
+        // Lấy danh sách ghế
+        List<Seat> selectedSeats =
+                seatRepository.findAllById(seatIds);
 
-        BookingRequest bookingRequest = new BookingRequest();
+        // Tổng tiền
+        double totalAmount =
+                trip.getPrice() * selectedSeats.size();
+
+        // DTO booking
+        BookingRequest bookingRequest =
+                new BookingRequest();
+
         bookingRequest.setTripId(tripId);
+
         bookingRequest.setSeatIds(seatIds);
 
+        // Lấy user đăng nhập
+        String username =
+                authentication.getName();
+
+        User user =
+                userService.findByUsername(username);
+
+        // Đẩy dữ liệu sang view
         model.addAttribute("trip", trip);
+
         model.addAttribute("selectedSeats", selectedSeats);
+
         model.addAttribute("totalAmount", totalAmount);
+
         model.addAttribute("bookingRequest", bookingRequest);
+
+        model.addAttribute("user", user);
 
         return "booking/confirm";
     }
 
-    // Xử lý nút "Xác nhận đặt vé" từ form
+    // Xử lý xác nhận đặt vé
     @PostMapping("/create")
     public String createBooking(@ModelAttribute BookingRequest req,
                                 Authentication authentication,
                                 RedirectAttributes ra) {
 
         try {
-            String username = (authentication != null) ? authentication.getName() : "anonymousUser";
 
-            // Service sẽ trả về danh sách các vé đã tạo
-            List<Ticket> tickets = bookingService.createBooking(req, username);
+            String username =
+                    (authentication != null)
+                            ? authentication.getName()
+                            : "anonymousUser";
 
-            ra.addFlashAttribute("success", "Đặt vé thành công cho " + tickets.size() + " ghế!");
+            // Tạo booking
+            List<Ticket> tickets =
+                    bookingService.createBooking(req, username);
 
-            // Redirect về trang sơ đồ ghế để thấy trạng thái PENDING (Màu vàng)
-            return "redirect:/trips/" + req.getTripId() + "/seats";
+            ra.addFlashAttribute(
+                    "success",
+                    "Đặt vé thành công cho "
+                            + tickets.size()
+                            + " ghế!"
+            );
+
+            // Quay về sơ đồ ghế
+            return "redirect:/trips/"
+                    + req.getTripId()
+                    + "/seats";
 
         } catch (Exception e) {
-            // Nếu có lỗi tranh chấp ghế, báo lỗi và đẩy về trang sơ đồ ghế
-            ra.addFlashAttribute("error", e.getMessage());
-            return "redirect:/trips/" + req.getTripId() + "/seats";
+
+            ra.addFlashAttribute(
+                    "error",
+                    e.getMessage()
+            );
+
+            return "redirect:/trips/"
+                    + req.getTripId()
+                    + "/seats";
         }
     }
 }

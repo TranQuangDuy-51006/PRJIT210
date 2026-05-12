@@ -185,6 +185,9 @@
 
             position: relative;
 
+            display: flex;
+            align-items: center;
+
         }
 
         .input-box i{
@@ -192,13 +195,14 @@
             position: absolute;
 
             left: 16px;
-            top: 50%;
-
-            transform: translateY(-50%);
 
             color: #d6ecff;
 
             font-size: 18px;
+
+            z-index: 2;
+
+            pointer-events: none;
 
         }
 
@@ -206,9 +210,11 @@
 
             width: 100%;
 
+            height: 56px;
+
             padding: 15px 15px 15px 50px;
 
-            border: none;
+            border: 2px solid transparent;
 
             border-radius: 14px;
 
@@ -240,6 +246,36 @@
 
         }
 
+        /* VALIDATION */
+
+        .invalid-feedback{
+
+            color: #ffb3b3;
+
+            font-size: 13px;
+
+            margin-top: 8px;
+
+            margin-left: 5px;
+
+            display: none;
+
+        }
+
+        .was-validated .form-group:has(.form-control:invalid) .invalid-feedback{
+
+            display: block;
+
+        }
+
+        .was-validated .form-control:invalid{
+
+            border: 2px solid #ff6b6b !important;
+
+            background: rgba(255,0,0,0.08);
+
+        }
+
         /* BUTTON */
 
         .login-btn{
@@ -263,6 +299,8 @@
             cursor: pointer;
 
             transition: 0.3s;
+
+            margin-top: 10px;
 
             box-shadow: 0 10px 20px rgba(0,200,83,0.3);
 
@@ -309,24 +347,6 @@
         .register a:hover{
 
             color: white;
-
-        }
-
-        .invalid-feedback{
-
-            color: #ffb3b3;
-
-            font-size: 13px;
-
-            margin-top: 6px;
-
-            display: none;
-
-        }
-
-        .was-validated .form-control:invalid ~ .invalid-feedback{
-
-            display: block;
 
         }
 
@@ -422,11 +442,11 @@
                                placeholder="Nhập tên đăng nhập..."
                                required>
 
-                        <div class="invalid-feedback">
+                    </div>
 
-                            Vui lòng nhập tên đăng nhập
+                    <div class="invalid-feedback">
 
-                        </div>
+                        Vui lòng nhập tên đăng nhập
 
                     </div>
 
@@ -450,11 +470,11 @@
                                placeholder="Nhập mật khẩu..."
                                required>
 
-                        <div class="invalid-feedback">
+                    </div>
 
-                            Vui lòng nhập mật khẩu
+                    <div class="invalid-feedback">
 
-                        </div>
+                        Vui lòng nhập mật khẩu
 
                     </div>
 
@@ -466,6 +486,7 @@
                         class="login-btn">
 
                     <i class="bi bi-box-arrow-in-right"></i>
+
                     Đăng nhập
 
                 </button>
@@ -489,8 +510,6 @@
     </div>
 
 </div>
-
-<!-- VALIDATION -->
 
 <script>
 

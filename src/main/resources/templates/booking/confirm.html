@@ -574,10 +574,10 @@
                         <i class="bi bi-person-fill"></i>
 
                         <input type="text"
-                               th:field="*{fullName}"
+                               name="fullName"
                                class="form-control"
-                               placeholder="Nhập họ và tên..."
-                               required>
+                               th:value="${user.profile != null ? user.profile.fullName : ''}"
+                               readonly>
 
                     </div>
 
@@ -595,11 +595,33 @@
 
                         <i class="bi bi-telephone-fill"></i>
 
-                        <input type="tel"
-                               th:field="*{phone}"
+                        <input type="text"
+                               name="phone"
                                class="form-control"
-                               placeholder="09xxxxxxxx"
-                               required>
+                               th:value="${user.profile != null ? user.profile.phone : ''}"
+                               readonly>
+
+                    </div>
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <div class="input-box">
+
+                        <i class="bi bi-envelope-fill"></i>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               th:value="${user.profile != null ? user.profile.email : ''}"
+                               readonly>
 
                     </div>
 

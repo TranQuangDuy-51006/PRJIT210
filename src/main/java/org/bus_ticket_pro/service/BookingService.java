@@ -76,9 +76,9 @@ public class BookingService {
         ticketRepository.save(ticket);
     }
 
-    /**
-     * CORE-09: Hành khách chủ động hủy vé trước 12 tiếng
-     */
+
+    // CORE-09: Hành khách chủ động hủy vé trước 12 tiếng
+
     @Transactional(rollbackFor = Exception.class)
     public void cancelTicketByUser(Long ticketId, String username) {
         Ticket ticket = ticketRepository.findById(ticketId)
